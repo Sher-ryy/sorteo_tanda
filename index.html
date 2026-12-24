@@ -4,189 +4,326 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sorteo de la tanda</title>
+<title>La Tanda | Sorteo</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
 :root {
-  --bg: #f7f4ff;
-  --card: #fff;
-  --ink: #28233b;
-  --muted: #77718b;
-  --accent: #7657d5;
-  --line: #e9e4f4;
+  --cream: #f8f5ef;
+  --white: #fffefa;
+  --wine: #542d3b;
+  --wine-light: #80515e;
+  --gold: #b99a62;
+  --gold-light: #e9d9b9;
+  --text: #352d2d;
+  --muted: #928981;
+  --line: #eae3d8;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background: linear-gradient(135deg,#f8f5ff,#fff8ec);
-  font-family: system-ui, sans-serif;
-  color: var(--ink);
-  padding: 24px;
+  padding: 25px 18px 50px;
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
 }
 
-main { max-width: 900px; margin: auto; }
-
-.hero { text-align: center; margin: 10px 0 24px; }
-
-.hero h1 {
-  font-size: clamp(28px,5vw,42px);
-  margin: 0 0 8px;
+main {
+  max-width: 920px;
+  margin: auto;
 }
 
-.hero p { color: var(--muted); }
+header {
+  text-align: center;
+  padding: 35px 10px 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 8vw, 58px);
+  font-weight: 500;
+  color: var(--wine);
+  margin: 13px 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .3px;
+}
+
+.ornament {
+  color: var(--gold);
+  margin-top: 18px;
+  letter-spacing: 8px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--wine);
+  margin: 0 0 20px;
+}
 
 .layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 17px;
 }
 
 .card {
-  background: white;
+  background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 8px 28px #33205b0b;
+  border-radius: 5px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(65,43,34,.035);
 }
 
-.card h2 { font-size: 18px; margin: 0 0 14px; }
+.full {
+  grid-column: 1 / -1;
+}
 
 label {
   display: block;
-  font-size: 13px;
-  font-weight: 650;
-  margin: 12px 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--wine-light);
+  margin: 17px 0 8px;
 }
 
 textarea, input {
   width: 100%;
-  border: 1px solid #dcd5ed;
-  border-radius: 11px;
-  padding: 11px;
-  font: inherit;
+  background: #fbf9f5;
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
 }
 
-textarea { min-height: 150px; resize: vertical; }
+textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.9;
+}
+
+textarea:focus, input:focus {
+  border-color: var(--gold);
+}
 
 .hint {
-  font-size: 12px;
   color: var(--muted);
-  line-height: 1.45;
-  margin-top: 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 10px;
 }
 
 button {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 18px;
-  background: var(--accent);
-  color: white;
-  font-weight: 750;
-  font-size: 15px;
   cursor: pointer;
   width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 3px;
   margin-top: 14px;
+  background: var(--wine);
+  color: white;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+button:hover {
+  background: var(--wine-light);
+  transform: translateY(-1px);
 }
 
 button.secondary {
-  background: #eee9fa;
-  color: #4b3c78;
+  background: transparent;
+  color: var(--wine);
+  border: 1px solid var(--line);
 }
 
-.wheel-wrap {
+button.secondary:hover {
+  background: var(--cream);
+}
+
+.wheel-area {
   display: flex;
-  align-items: center;
   justify-content: center;
-  min-height: 190px;
-  position: relative;
+  align-items: center;
+  padding: 12px 0 20px;
 }
 
 .wheel {
-  width: 172px;
-  height: 172px;
+  width: 190px;
+  height: 190px;
   border-radius: 50%;
-  border: 9px solid white;
-  outline: 2px solid #ded5f4;
+  border: 8px solid var(--white);
+  outline: 1px solid var(--gold-light);
   background: conic-gradient(
-    #8c73df 0 45deg,
-    #f1c96b 45deg 90deg,
-    #b8a7ee 90deg 135deg,
-    #f6d98e 135deg 180deg,
-    #8c73df 180deg 225deg,
-    #f1c96b 225deg 270deg,
-    #b8a7ee 270deg 315deg,
-    #f6d98e 315deg
+    #542d3b 0deg 45deg,
+    #b99a62 45deg 90deg,
+    #80515e 90deg 135deg,
+    #e1cda8 135deg 180deg,
+    #542d3b 180deg 225deg,
+    #b99a62 225deg 270deg,
+    #80515e 270deg 315deg,
+    #e1cda8 315deg 360deg
   );
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 22px #37205b22;
-  transition: transform 2.4s cubic-bezier(.12,.72,.16,1);
+  box-shadow: 0 10px 25px rgba(84,45,59,.15);
+  transition: transform 3s cubic-bezier(.12,.72,.12,1);
 }
 
-.wheel span {
-  background: white;
+.wheel-center {
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
-  width: 108px;
-  height: 108px;
-  display: grid;
-  place-items: center;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 8px;
-  font-weight: 800;
-  font-size: 14px;
+  padding: 10px;
+  border: 1px solid var(--gold-light);
+}
+
+.wheel-center small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.wheel-center strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--wine);
+  margin-top: 5px;
   overflow-wrap: anywhere;
 }
 
 .pointer {
-  position: absolute;
-  top: 0;
-  left: calc(50% + 68px);
-  font-size: 25px;
-  color: var(--accent);
+  text-align: center;
+  color: var(--gold);
+  font-size: 23px;
+  height: 24px;
+  position: relative;
   z-index: 2;
 }
 
 .result {
-  min-height: 25px;
   text-align: center;
-  font-weight: 750;
-  margin: 8px 0;
-  color: var(--accent);
+  color: var(--wine);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  min-height: 30px;
+  margin-top: 5px;
+}
+
+.result-caption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.table-container {
+  overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
-}
-
-th, td {
-  text-align: left;
-  padding: 11px 8px;
-  border-bottom: 1px solid var(--line);
+  min-width: 390px;
 }
 
 th {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 10px;
   text-transform: uppercase;
+  letter-spacing: 1.2px;
+  text-align: left;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
 }
 
-.fixed { color: #8060ce; font-weight: 750; }
+td {
+  padding: 16px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.number {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.status {
+  display: inline-block;
+  background: #f2ebdf;
+  color: var(--wine);
+  padding: 6px 9px;
+  font-size: 9px;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.status.fixed {
+  background: var(--wine);
+  color: white;
+}
 
 .empty {
   text-align: center;
   color: var(--muted);
-  padding: 22px;
+  padding: 35px;
 }
 
-.full { grid-column: 1/-1; }
+.footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
 
-@media(max-width:680px) {
-  body { padding: 15px; }
+.footer span {
+  color: var(--gold);
+}
+
+@media(max-width:650px) {
+  body { padding: 12px 13px 35px; }
+  header { padding-top: 25px; }
   .layout { grid-template-columns: 1fr; }
   .full { grid-column: auto; }
+  .card { padding: 21px; }
+  .section-title { font-size: 21px; }
 }
 </style>
 </head>
@@ -194,19 +331,23 @@ th {
 <body>
 <main>
 
-<header class="hero">
-  <h1>🎡 Sorteo de la tanda</h1>
-  <p>El primer lugar queda fijo; los demás se asignan al azar.</p>
+<header>
+  <div class="eyebrow">Organización · Confianza · Compromiso</div>
+  <h1>La Tanda</h1>
+  <div class="subtitle">
+    Un compromiso compartido, un turno para cada quien.
+  </div>
+  <div class="ornament">✦ ─── ✦ ─── ✦</div>
 </header>
 
 <section class="layout">
 
-<div class="card">
-  <h2>1. Configura la tanda</h2>
+  <div class="card">
+    <h2 class="section-title">Participantes</h2>
 
-  <label for="people">Participantes (uno por línea)</label>
+    <label for="people">Lista de integrantes</label>
 
-  <textarea id="people">Persona 1
+    <textarea id="people">Persona 1
 Persona 2
 Persona 3
 Persona 4
@@ -214,63 +355,78 @@ Persona 5
 Persona 6
 Persona 7</textarea>
 
-  <label for="start">Primer viernes de pago</label>
+    <div class="hint">
+      Escribe un nombre por línea. La primera persona
+      conservará el número 01. Los demás turnos serán
+      asignados aleatoriamente.
+    </div>
 
-  <input id="start" type="date" value="2026-12-25">
+    <label for="start">Fecha del primer pago</label>
+    <input type="date" id="start" value="2026-12-25">
 
-  <div class="hint">
-    La primera persona conserva el número 1.
-    Las demás se mezclan aleatoriamente.
+    <button id="draw">Realizar sorteo</button>
+    <button id="reset" class="secondary">Reiniciar</button>
   </div>
 
-  <button id="draw">Girar ruleta y sortear</button>
-  <button id="reset" class="secondary">Reiniciar sorteo</button>
-</div>
+  <div class="card">
+    <h2 class="section-title">El sorteo</h2>
 
-<div class="card">
-  <h2>2. ¡Que gire la ruleta!</h2>
-
-  <div class="wheel-wrap">
     <div class="pointer">▼</div>
-    <div class="wheel" id="wheel">
-      <span id="wheelText">Lista para sortear</span>
+
+    <div class="wheel-area">
+      <div class="wheel" id="wheel">
+        <div class="wheel-center">
+          <small>La Tanda</small>
+          <strong id="wheelText">Buena suerte</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="result">
+      El momento de la suerte.
+    </div>
+
+    <div class="result-caption">
+      Los turnos restantes se asignarán al azar.
     </div>
   </div>
 
-  <div class="result" id="result">
-    Aún no se ha realizado el sorteo.
-  </div>
+  <div class="card full">
+    <h2 class="section-title">Calendario de pagos</h2>
 
-  <div class="hint" style="text-align:center">
-    El resultado aparecerá en la tabla de fechas.
-  </div>
-</div>
+    <div class="hint" style="margin-top:-12px;margin-bottom:15px">
+      Cada integrante tendrá un viernes asignado.
+    </div>
 
-<div class="card full">
-  <h2>3. Calendario de pagos · cada viernes</h2>
-
-  <div style="overflow-x:auto">
-    <table>
-      <thead>
-        <tr>
-          <th>Número</th>
-          <th>Fecha</th>
-          <th>Persona</th>
-          <th>Asignación</th>
-        </tr>
-      </thead>
-      <tbody id="schedule">
-        <tr>
-          <td colspan="4" class="empty">
-            Configura los participantes y gira la ruleta.
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Turno</th>
+            <th>Fecha de pago</th>
+            <th>Integrante</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="schedule">
+          <tr>
+            <td colspan="4" class="empty">
+              El calendario aparecerá después del sorteo.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
 
 </section>
+
+<footer class="footer">
+  <span>✦</span> LA TANDA <span>✦</span>
+  <br><br>
+  UN TURNO, UNA OPORTUNIDAD.
+</footer>
+
 </main>
 
 <script>
@@ -281,16 +437,25 @@ const wheelText = document.getElementById('wheelText');
 const result = document.getElementById('result');
 const schedule = document.getElementById('schedule');
 
-let currentRotation = 0;
+let rotation = 0;
+let drawn = false;
 
 function getPeople() {
   return peopleEl.value
-    .split(/\n/)
-    .map(x => x.trim())
+    .split('\n')
+    .map(name => name.trim())
     .filter(Boolean);
 }
 
-function fmtDate(date) {
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function formatDate(date) {
   return new Intl.DateTimeFormat('es-MX', {
     weekday: 'long',
     day: 'numeric',
@@ -299,49 +464,58 @@ function fmtDate(date) {
   }).format(date);
 }
 
-function render(order) {
+function renderCalendar(order) {
   const start = new Date(startEl.value + 'T12:00:00');
 
   schedule.innerHTML = '';
 
-  order.forEach((person, i) => {
-    const d = new Date(start);
-    d.setDate(start.getDate() + 7 * i);
+  order.forEach((person, index) => {
+    const date = new Date(start);
+    date.setDate(date.getDate() + index * 7);
 
-    const tr = document.createElement('tr');
+    const row = document.createElement('tr');
 
-    tr.innerHTML = `
-      <td><strong>${i + 1}</strong></td>
-      <td>${fmtDate(d)}</td>
-      <td></td>
-      <td class="${i === 0 ? 'fixed' : ''}">
-        ${i === 0 ? 'Fijo' : 'Sorteado'}
-      </td>
-    `;
+    const number = document.createElement('td');
+    number.className = 'number';
+    number.textContent = String(index + 1).padStart(2, '0');
 
-    tr.children[2].textContent = person;
-    schedule.appendChild(tr);
+    const dateCell = document.createElement('td');
+    dateCell.textContent = formatDate(date);
+
+    const personCell = document.createElement('td');
+    personCell.textContent = person;
+
+    const statusCell = document.createElement('td');
+    const badge = document.createElement('span');
+    badge.className = index === 0 ? 'status fixed' : 'status';
+    badge.textContent = index === 0 ? 'Fijo' : 'Sorteado';
+    statusCell.appendChild(badge);
+
+    row.append(number, dateCell, personCell, statusCell);
+    schedule.appendChild(row);
   });
-}
-
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 document.getElementById('draw').addEventListener('click', () => {
   const people = getPeople();
 
   if (people.length < 2) {
-    alert('Agrega al menos dos participantes.');
+    alert('Necesitas al menos dos participantes.');
+    return;
+  }
+
+  if (new Set(people.map(p => p.toLowerCase())).size !== people.length) {
+    alert('Hay nombres repetidos. Revisa tu lista.');
     return;
   }
 
   if (!startEl.value) {
-    alert('Selecciona el primer viernes de pago.');
+    alert('Selecciona la fecha del primer pago.');
+    return;
+  }
+
+  if (new Date(startEl.value + 'T12:00:00').getDay() !== 5) {
+    alert('La fecha inicial debe ser un viernes.');
     return;
   }
 
@@ -350,30 +524,35 @@ document.getElementById('draw').addEventListener('click', () => {
     ...shuffle(people.slice(1))
   ];
 
-  render(order);
+  renderCalendar(order);
 
-  wheelText.textContent = order[1];
+  wheelText.textContent = 'Suerte';
 
-  currentRotation += 1440 + Math.random() * 720;
+  rotation += 1800 + Math.random() * 1080;
+  wheel.style.transform = `rotate(${rotation}deg)`;
 
-  wheel.style.transform = `rotate(${currentRotation}deg)`;
+  result.textContent = '¡Que comience la tanda!';
 
-  result.textContent =
-    '¡Sorteo realizado! El número 1 permanece fijo.';
+  setTimeout(() => {
+    wheelText.textContent = order[1];
+    result.textContent = '¡Sorteo completado!';
+  }, 3000);
+
+  drawn = true;
 });
 
 document.getElementById('reset').addEventListener('click', () => {
+  rotation = 0;
+  drawn = false;
+
   wheel.style.transform = 'rotate(0deg)';
-  currentRotation = 0;
-
-  wheelText.textContent = 'Lista para sortear';
-
-  result.textContent = 'Sorteo reiniciado.';
+  wheelText.textContent = 'Buena suerte';
+  result.textContent = 'El momento de la suerte.';
 
   schedule.innerHTML = `
     <tr>
       <td colspan="4" class="empty">
-        Configura los participantes y gira la ruleta.
+        El calendario aparecerá después del sorteo.
       </td>
     </tr>
   `;
