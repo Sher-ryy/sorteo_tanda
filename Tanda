@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteo de la tanda</title>
+<style>
+:root {
+  --bg: #f7f4ff;
+  --card: #fff;
+  --ink: #28233b;
+  --muted: #77718b;
+  --accent: #7657d5;
+  --line: #e9e4f4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg,#f8f5ff,#fff8ec);
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  padding: 24px;
+}
+
+main { max-width: 900px; margin: auto; }
+
+.hero { text-align: center; margin: 10px 0 24px; }
+
+.hero h1 {
+  font-size: clamp(28px,5vw,42px);
+  margin: 0 0 8px;
+}
+
+.hero p { color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 28px #33205b0b;
+}
+
+.card h2 { font-size: 18px; margin: 0 0 14px; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 12px 0 6px;
+}
+
+textarea, input {
+  width: 100%;
+  border: 1px solid #dcd5ed;
+  border-radius: 11px;
+  padding: 11px;
+  font: inherit;
+}
+
+textarea { min-height: 150px; resize: vertical; }
+
+.hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: var(--accent);
+  color: white;
+  font-weight: 750;
+  font-size: 15px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 14px;
+}
+
+button.secondary {
+  background: #eee9fa;
+  color: #4b3c78;
+}
+
+.wheel-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 190px;
+  position: relative;
+}
+
+.wheel {
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  border: 9px solid white;
+  outline: 2px solid #ded5f4;
+  background: conic-gradient(
+    #8c73df 0 45deg,
+    #f1c96b 45deg 90deg,
+    #b8a7ee 90deg 135deg,
+    #f6d98e 135deg 180deg,
+    #8c73df 180deg 225deg,
+    #f1c96b 225deg 270deg,
+    #b8a7ee 270deg 315deg,
+    #f6d98e 315deg
+  );
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px #37205b22;
+  transition: transform 2.4s cubic-bezier(.12,.72,.16,1);
+}
+
+.wheel span {
+  background: white;
+  border-radius: 50%;
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 8px;
+  font-weight: 800;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.pointer {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 68px);
+  font-size: 25px;
+  color: var(--accent);
+  z-index: 2;
+}
+
+.result {
+  min-height: 25px;
+  text-align: center;
+  font-weight: 750;
+  margin: 8px 0;
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.fixed { color: #8060ce; font-weight: 750; }
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 22px;
+}
+
+.full { grid-column: 1/-1; }
+
+@media(max-width:680px) {
+  body { padding: 15px; }
+  .layout { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="hero">
+  <h1>🎡 Sorteo de la tanda</h1>
+  <p>El primer lugar queda fijo; los demás se asignan al azar.</p>
+</header>
+
+<section class="layout">
+
+<div class="card">
+  <h2>1. Configura la tanda</h2>
+
+  <label for="people">Participantes (uno por línea)</label>
+
+  <textarea id="people">Persona 1
+Persona 2
+Persona 3
+Persona 4
+Persona 5
+Persona 6
+Persona 7</textarea>
+
+  <label for="start">Primer viernes de pago</label>
+
+  <input id="start" type="date" value="2026-12-25">
+
+  <div class="hint">
+    La primera persona conserva el número 1.
+    Las demás se mezclan aleatoriamente.
+  </div>
+
+  <button id="draw">Girar ruleta y sortear</button>
+  <button id="reset" class="secondary">Reiniciar sorteo</button>
+</div>
+
+<div class="card">
+  <h2>2. ¡Que gire la ruleta!</h2>
+
+  <div class="wheel-wrap">
+    <div class="pointer">▼</div>
+    <div class="wheel" id="wheel">
+      <span id="wheelText">Lista para sortear</span>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    Aún no se ha realizado el sorteo.
+  </div>
+
+  <div class="hint" style="text-align:center">
+    El resultado aparecerá en la tabla de fechas.
+  </div>
+</div>
+
+<div class="card full">
+  <h2>3. Calendario de pagos · cada viernes</h2>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Número</th>
+          <th>Fecha</th>
+          <th>Persona</th>
+          <th>Asignación</th>
+        </tr>
+      </thead>
+      <tbody id="schedule">
+        <tr>
+          <td colspan="4" class="empty">
+            Configura los participantes y gira la ruleta.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</section>
+</main>
+
+<script>
+const peopleEl = document.getElementById('people');
+const startEl = document.getElementById('start');
+const wheel = document.getElementById('wheel');
+const wheelText = document.getElementById('wheelText');
+const result = document.getElementById('result');
+const schedule = document.getElementById('schedule');
+
+let currentRotation = 0;
+
+function getPeople() {
+  return peopleEl.value
+    .split(/\n/)
+    .map(x => x.trim())
+    .filter(Boolean);
+}
+
+function fmtDate(date) {
+  return new Intl.DateTimeFormat('es-MX', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(date);
+}
+
+function render(order) {
+  const start = new Date(startEl.value + 'T12:00:00');
+
+  schedule.innerHTML = '';
+
+  order.forEach((person, i) => {
+    const d = new Date(start);
+    d.setDate(start.getDate() + 7 * i);
+
+    const tr = document.createElement('tr');
+
+    tr.innerHTML = `
+      <td><strong>${i + 1}</strong></td>
+      <td>${fmtDate(d)}</td>
+      <td></td>
+      <td class="${i === 0 ? 'fixed' : ''}">
+        ${i === 0 ? 'Fijo' : 'Sorteado'}
+      </td>
+    `;
+
+    tr.children[2].textContent = person;
+    schedule.appendChild(tr);
+  });
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+document.getElementById('draw').addEventListener('click', () => {
+  const people = getPeople();
+
+  if (people.length < 2) {
+    alert('Agrega al menos dos participantes.');
+    return;
+  }
+
+  if (!startEl.value) {
+    alert('Selecciona el primer viernes de pago.');
+    return;
+  }
+
+  const order = [
+    people[0],
+    ...shuffle(people.slice(1))
+  ];
+
+  render(order);
+
+  wheelText.textContent = order[1];
+
+  currentRotation += 1440 + Math.random() * 720;
+
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+  result.textContent =
+    '¡Sorteo realizado! El número 1 permanece fijo.';
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  wheel.style.transform = 'rotate(0deg)';
+  currentRotation = 0;
+
+  wheelText.textContent = 'Lista para sortear';
+
+  result.textContent = 'Sorteo reiniciado.';
+
+  schedule.innerHTML = `
+    <tr>
+      <td colspan="4" class="empty">
+        Configura los participantes y gira la ruleta.
+      </td>
+    </tr>
+  `;
+});
+</script>
+
+</body>
+</html>
